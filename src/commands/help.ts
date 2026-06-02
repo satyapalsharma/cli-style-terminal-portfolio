@@ -14,7 +14,7 @@ export const helpCommand: CommandDefinition = {
     }
     return `Available commands:
   help        Show this help message
-  about       Learn more about me
+  about       Show bio
   projects    List all projects
   skills      View skills and expertise
   clear       Clear the terminal screen
@@ -26,5 +26,4 @@ export const helpCommand: CommandDefinition = {
   echo        Echo arguments back
   ls          List directory contents (simulated)
   cat         Display file contents (simulated)`;
-  },
-};
+  },\};
