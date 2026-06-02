@@ -86,3 +86,34 @@ export function getSkillsByCategory(category: Skill['category']): Skill[] {
 export function getSkillById(id: string): Skill | undefined {
   return skills.find((s) => s.id === id);
 }
+
+/**
+ * Hierarchical skill tree for visualization.
+ *
+ * Each top-level key is a category, each nested key is a subcategory,
+ * and each leaf is an array of skill names.
+ */
+export interface SkillTree {
+  [category: string]: {
+    [subcategory: string]: string[];
+  };
+}
+
+export const skillTree: SkillTree = {
+  Frontend: {
+    Frameworks: ['React', 'Next.js'],
+    Styling: ['CSS', 'Tailwind'],
+  },
+  Backend: {
+    Languages: ['Node.js', 'TypeScript'],
+    Databases: ['PostgreSQL', 'Prisma'],
+  },
+  Tools: {
+    Containers: ['Docker'],
+    Cloud: ['AWS', 'Vercel'],
+  },
+  'Soft Skills': {
+    Leadership: ['Technical Leadership', 'Mentoring'],
+    Process: ['Agile', 'Code Review'],
+  },
+};
