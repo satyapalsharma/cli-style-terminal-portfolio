@@ -16,7 +16,7 @@ export const helpCommand: CommandDefinition = {
   help        Show this help message
   about       Learn more about me
   projects    List all projects
-  skills      View skills and expertise
+  skills       Show skill tree
   clear       Clear the terminal screen
   history     Show command history
   theme       Change terminal theme (amber, green, blue, white, cyberpunk)
