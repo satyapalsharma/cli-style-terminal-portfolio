@@ -4,6 +4,9 @@ import type { TerminalConfig } from '@/types/terminal';
 import { CommandInput } from './command-input';
 import { OutputDisplay } from './output-display';
 import { useTerminal } from '@/hooks/use-terminal';
+import { useState, useCallback } from 'react';
+import { parseCommand } from '@/lib/parser';
+import type { CommandResult } from '@/types/terminal';
 
 interface TerminalShellProps {
   config?: Partial<TerminalConfig>;
@@ -21,6 +24,35 @@ export function TerminalShell({ config: configOverrides }: TerminalShellProps) {
 
   const config: TerminalConfig = { ...defaultConfig, ...configOverrides };
   const terminal = useTerminal(config);
+
+  const [history, setHistory] = useState<string[]>([]);
+  const [historyIndex, setHistoryIndex] = useState(-1);
+
+  const handleSubmit = useCallback(
+    (raw: string) => {
+      if (!raw.trim()) return;
+
+      setHistory((prev) => [...prev, raw]);
+      setHistoryIndex(-1);
+
+      const parsed = parseCommand(raw);
+      if (!parsed) return;
+
+      const result: CommandResult = {
+        success: true,
+        output: `Executed: ${parsed.raw}`,
+      };
+
+      if (parsed.id === 'clear') {
+        result.clearScreen = true;
+        result.output = '';
+      }
+
+      terminal.setOutput((prev) => [...prev, result]);
+      terminal.setInput('');
+    },
+    [terminal],
+  );
 
   return (
     <div
@@ -46,10 +78,11 @@ export function TerminalShell({ config: configOverrides }: TerminalShellProps) {
         <CommandInput
           prompt={config.prompt}
           value={terminal.input}
+          history={history}
+          historyIndex={historyIndex}
           onChange={terminal.setInput}
-          onSubmit={terminal.executeCommand}
-          onHistoryUp={terminal.navigateHistoryUp}
-          onHistoryDown={terminal.navigateHistoryDown}
+          onSubmit={handleSubmit}
+          setHistoryIndex={setHistoryIndex}
           inputRef={terminal.inputRef}
         />
       </div>
