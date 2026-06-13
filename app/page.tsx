@@ -1,9 +1,9 @@
-import { TerminalShell } from '@/components/terminal';
+import Terminal from '@/components/Terminal';
 
 export default function Home() {
   return (
-    <div className="flex flex-col h-screen w-screen bg-black">
-      <TerminalShell />
-    </div>
+    <main className="flex flex-col h-screen w-screen bg-black">
+      <Terminal />
+    </main>
   );
 }
