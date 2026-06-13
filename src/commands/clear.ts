@@ -2,16 +2,13 @@
  * Clear command implementation.
  */
 
-import type { CommandDefinition } from '@/types/commands';
+import type { CommandDefinition, CommandResult } from '@/types/commands';
 
 export const clearCommand: CommandDefinition = {
   id: 'clear',
   description: 'Clear the terminal screen',
   usage: 'clear',
   handler: () => {
-    return {
-      output: '',
-      clearScreen: true,
-    };
+    return { type: 'text', text: '' };
   },
 };
