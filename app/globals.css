@@ -41,3 +41,13 @@ body {
   color: var(--foreground);
   font-family: var(--font-mono), monospace;
 }
+
+/* Blinking caret animation */
+@keyframes blink {
+  0%, 100% {
+    caret-color: #fff;
+  }
+  50% {
+    caret-color: transparent;
+  }
+}
