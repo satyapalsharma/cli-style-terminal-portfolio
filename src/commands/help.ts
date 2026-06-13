@@ -24,7 +24,7 @@ export const helpCommand: CommandDefinition = {
   whoami      Display current user
   date        Show current date and time
   echo        Echo arguments back
-  ls          List directory contents (simulated)
+  ls          List projects
   cat         Display file contents (simulated)`;
   },
 };
