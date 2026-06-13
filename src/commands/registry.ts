@@ -9,6 +9,7 @@ import { projectsCommand } from './projects';
 import { skillsCommand } from './skills';
 import { clearCommand } from './clear';
 import { contactCommand } from './contact';
+import { lsCommand } from '../../lib/commands';
 
 export const commandRegistry: CommandRegistry = {
   help: helpCommand,
@@ -17,6 +18,7 @@ export const commandRegistry: CommandRegistry = {
   skills: skillsCommand,
   clear: clearCommand,
   contact: contactCommand,
+  ls: lsCommand,
 };
 
 export function getCommand(id: string): ((typeof commandRegistry)[string] | undefined) {
