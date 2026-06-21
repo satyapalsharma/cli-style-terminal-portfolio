@@ -19,7 +19,7 @@ export interface UseTerminalReturn {
   history: HistoryEntry[];
   historyIndex: number;
   config: TerminalConfig;
-  executeCommand: (raw: string) => void;
+  executeCommand: (raw: string) => CommandResult | undefined;
   navigateHistoryUp: () => void;
   navigateHistoryDown: () => void;
   clearOutput: () => void;
@@ -38,7 +38,7 @@ export function useTerminal(config: TerminalConfig): UseTerminalReturn {
   const executeCommand = useCallback(
     (raw: string) => {
       const parsed = parseCommand(raw);
-      if (!parsed) return;
+      if (!parsed) return undefined;
 
       // Always push the prompt text result
       const promptResult: CommandResult = { type: 'text', text: '> ' + raw };
@@ -53,7 +53,7 @@ export function useTerminal(config: TerminalConfig): UseTerminalReturn {
         setHistory(newHistory);
         setHistoryIndex(-1);
         setInput('');
-        return;
+        return undefined;
       }
 
       // Get command and execute
@@ -66,7 +66,17 @@ export function useTerminal(config: TerminalConfig): UseTerminalReturn {
         if (result.type === 'text' || result.type === 'project-list') {
           setOutput((prev) => [...prev, result]);
         }
-        // For project-detail, do not push yet
+        // For project-detail, do not push yet — return it for the caller
+        if (result.type === 'project-detail') {
+          const newHistory = addToHistory(history, {
+            command: parsed.raw,
+            result: promptResult,
+          });
+          setHistory(newHistory);
+          setHistoryIndex(-1);
+          setInput('');
+          return result;
+        }
       }
 
       const newHistory = addToHistory(history, {
@@ -77,6 +87,7 @@ export function useTerminal(config: TerminalConfig): UseTerminalReturn {
       setHistory(newHistory);
       setHistoryIndex(-1);
       setInput('');
+      return undefined;
     },
     [history],
   );
