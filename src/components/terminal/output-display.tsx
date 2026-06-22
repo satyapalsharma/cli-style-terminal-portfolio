@@ -1,12 +1,14 @@
 'use client';
 
 import type { CommandResult } from '@/types/commands';
+import type { Project } from '@/types/project';
 
 interface OutputDisplayProps {
   output: CommandResult[];
+  onProjectSelect?: (project: Project) => void;
 }
 
-export function OutputDisplay({ output }: OutputDisplayProps) {
+export function OutputDisplay({ output, onProjectSelect }: OutputDisplayProps) {
   return (
     <div className="space-y-2">
       {output.map((result, index) => {
@@ -24,7 +26,7 @@ export function OutputDisplay({ output }: OutputDisplayProps) {
               {result.projects.map((project) => (
                 <button
                   key={project.id}
-                  onClick={() => {}}
+                  onClick={() => onProjectSelect?.(project)}
                   className="block text-left hover:underline"
                 >
                   {project.name}
