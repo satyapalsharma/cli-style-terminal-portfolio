@@ -1,9 +1,22 @@
-import type { Command } from './parser';
-import type { ReactNode } from 'react';
+/**
+ * Additional command implementations.
+ */
 
-export type CommandHandler = (command: Command) => ReactNode;
+import type { CommandDefinition } from '@/types/commands';
+import { projects } from '../data/projects';
 
-export const commandHandlers: Record<string, CommandHandler> = {
-  help: () =>
-    'help - Show available commands\nabout - Show bio\nls - List projects\nskills - Show skill tree\nopen <project> - Open project details',
+function formatProject(p: (typeof projects)[0]): string {
+  const name = p.name.padEnd(20);
+  const description = p.description.padEnd(55);
+  const tech = p.tech.join(', ');
+  return `${name}  ${description}  ${tech}`;
+}
+
+export const lsCommand: CommandDefinition = {
+  id: 'ls',
+  description: 'List projects',
+  usage: 'ls',
+  handler: () => {
+    return projects.map(formatProject).join('\n');
+  },
 };
