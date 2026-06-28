@@ -5,3 +5,4 @@
 export * from './projects';
 export * from './skills';
 export * from './config';
+export * from './profile';

@@ -3,19 +3,21 @@
  */
 
 import type { CommandDefinition } from '@/types/commands';
+import { profile } from '@/data/profile';
 
 export const aboutCommand: CommandDefinition = {
   id: 'about',
-  description: 'Learn more about me',
+  description: 'Show bio',
   usage: 'about',
   handler: () => {
-    return `Hi, I'm a Full-Stack Engineer passionate about building elegant,
-performant web applications.
+    const lines: string[] = [profile.name, profile.bio];
 
-I specialize in TypeScript, React, and Node.js, with a keen eye for
-user experience and clean architecture.
+    if (profile.technicalSummary.length > 0) {
+      lines.push('Technical summary:');
+      for (const item of profile.technicalSummary) {
+        lines.push(`- ${item}`);
+      }
+    }
 
-When I'm not coding, you'll find me exploring new technologies,
-contributing to open source, or optimizing terminal workflows.`;
-  },
-};
+    return lines.join('\n');
+  },\};
