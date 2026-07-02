@@ -3,7 +3,7 @@
  */
 
 /** Supported command identifiers */
-export type CommandId = 'help' | 'about' | 'projects' | 'skills' | 'clear' | 'history' | 'theme' | 'contact' | 'ls' | 'cd' | 'cat' | 'echo' | 'whoami' | 'date' | 'exit';
+export type CommandId = 'help' | 'about' | 'projects' | 'open' | 'skills' | 'clear' | 'history' | 'theme' | 'contact' | 'ls' | 'cd' | 'cat' | 'echo' | 'whoami' | 'date' | 'exit';
 
 /** A parsed command with its arguments */
 export interface ParsedCommand {
@@ -11,14 +11,6 @@ export interface ParsedCommand {
   args: string[];
   raw: string;
   flags: Record<string, string | boolean>;
-}
-
-/** Result of executing a command */
-export interface CommandResult {
-  success: boolean;
-  output: string;
-  error?: string;
-  clearScreen?: boolean;
 }
 
 /** Terminal theme options */
@@ -46,9 +38,9 @@ export const DEFAULT_TERMINAL_CONFIG: TerminalConfig = {
 ║   ██╗   ██╗██╗██████╗ ███████╗██████╗ ██╗   ██╗            ║
 ║   ██║   ██║██║██╔══██╗██╔════╝██╔══██╗╚██╗ ██╔╝            ║
 ║   ██║   ██║██║██████╔╝█████╗  ██████╔╝ ╚████╔╝             ║
-║   �█║   ██║██║██╔══██╗██╔══╝  ██╔══██╗  ╚██╔╝              ║
-║   �██████╔╝██║██║  ██║███████╗██║  ██║   ██║               ║
-║   ⚙️   ╚═╝ ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝   ╚═╝               ║
+║   ██║   ██║██║██╔══██╗██╔══╝  ██╔══██╗  ╚██╔╝              ║
+║   ╚██████╔╝██║██║  ██║███████╗██║  ██║   ██║               ║
+║    ╚═══╝ ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝   ╚═╝               ║
 ║                                                              ║
 ║   Terminal Portfolio v1.0.0                                  ║
 ║   Type 'help' to see available commands.                      ║

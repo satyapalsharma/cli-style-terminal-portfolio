@@ -2,7 +2,7 @@
  * Help command implementation.
  */
 
-import type { CommandDefinition } from '@/types/commands';
+import type { CommandDefinition, CommandResult } from '@/types/commands';
 
 export const helpCommand: CommandDefinition = {
   id: 'help',
@@ -10,12 +10,15 @@ export const helpCommand: CommandDefinition = {
   usage: 'help [command]',
   handler: (args) => {
     if (args.length > 0) {
-      return `Help for '${args[0]}': (detailed help coming soon)`;
+      return { type: 'text', text: `Help for '${args[0]}': (detailed help coming soon)` };
     }
-    return `Available commands:
+    return {
+      type: 'text',
+      text: `Available commands:
   help        Show this help message
   about       Learn more about me
   projects    List all projects
+  open <name> Open a project by name
   skills      View skills and expertise
   clear       Clear the terminal screen
   history     Show command history
@@ -24,7 +27,8 @@ export const helpCommand: CommandDefinition = {
   whoami      Display current user
   date        Show current date and time
   echo        Echo arguments back
-  ls          List projects
-  cat         Display file contents (simulated)`;
+  ls          List directory contents (simulated)
+  cat         Display file contents (simulated)`,
+    };
   },
 };

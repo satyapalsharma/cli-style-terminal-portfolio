@@ -2,7 +2,7 @@
  * Projects command implementation.
  */
 
-import type { CommandDefinition } from '@/types/commands';
+import type { CommandDefinition, CommandResult } from '@/types/commands';
 import { projects, getFeaturedProjects } from '@/data/projects';
 
 function formatProject(p: (typeof projects)[0]): string {
@@ -17,8 +17,11 @@ export const projectsCommand: CommandDefinition = {
   handler: (_, flags) => {
     const list = flags.featured ? getFeaturedProjects() : projects;
     if (list.length === 0) {
-      return 'No projects found.';
+      return { type: 'text', text: 'No projects found.' };
     }
-    return `Projects (${list.length}):\n\n${list.map(formatProject).join('\n')}`;
+    return {
+      type: 'project-list',
+      projects: list,
+    };
   },
 };
