@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -23,7 +24,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-screen flex flex-col bg-black">{children}</body>
+      <body className="min-h-screen flex flex-col bg-black">
+        {children}
+        <Script id="global-error-handler" strategy="afterInteractive">
+          {`
+            window.onerror = function(message, source, lineno, colno, error) {
+              console.error('Uncaught Error:', message, error);
+            };
+            window.addEventListener('unhandledrejection', (event) => {
+              console.error('Unhandled Rejection:', event.reason);
+            });
+          `}
+        </Script>
+      </body>
     </html>
   );
 }
