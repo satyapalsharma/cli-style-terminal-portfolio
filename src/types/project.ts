@@ -2,6 +2,7 @@
  * Project domain types.
  */
 
+/** A portfolio project entry. */
 export interface Project {
   id: string;
   name: string;
@@ -17,12 +18,14 @@ export interface Project {
   updatedAt: string;
 }
 
+/** Extended project details with additional media and metrics. */
 export interface ProjectDetail extends Project {
   readme?: string;
   screenshots: string[];
   metrics?: ProjectMetrics;
 }
 
+/** Quantitative metrics for a project. */
 export interface ProjectMetrics {
   stars: number;
   forks: number;

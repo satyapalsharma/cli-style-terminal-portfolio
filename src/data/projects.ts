@@ -62,10 +62,19 @@ export const projects: Project[] = [
   },
 ];
 
+/**
+ * Find a project by its URL slug.
+ * @param slug - The project slug to search for.
+ * @returns The matching Project, or undefined if not found.
+ */
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
+/**
+ * Get all projects marked as featured.
+ * @returns An array of featured Project objects.
+ */
 export function getFeaturedProjects(): Project[] {
   return projects.filter((p) => p.featured);
 }

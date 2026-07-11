@@ -5,19 +5,19 @@
 import type { CommandId } from './terminal';
 import type { Project } from '@/types/project';
 
-/** Command handler function signature */
+/** Command handler function signature. */
 export type CommandHandler = (
   args: string[],
   flags: Record<string, string | boolean>,
 ) => CommandResult;
 
-/** Result of executing a command — discriminated union */
+/** Result of executing a command — discriminated union. */
 export type CommandResult =
   | { type: 'text'; text: string }
   | { type: 'project-list'; projects: Project[] }
   | { type: 'project-detail'; project: Project };
 
-/** Command metadata */
+/** Metadata describing a command. */
 export interface CommandDefinition {
   id: CommandId;
   description: string;
@@ -25,7 +25,7 @@ export interface CommandDefinition {
   handler: CommandHandler;
 }
 
-/** Command registry */
+/** Registry mapping command strings to their definitions. */
 export interface CommandRegistry {
   [key: string]: CommandDefinition;
 }

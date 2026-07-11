@@ -79,10 +79,20 @@ export const skills: Skill[] = [
   },
 ];
 
+/**
+ * Filter skills by their category.
+ * @param category - The skill category to filter by.
+ * @returns An array of skills matching the category.
+ */
 export function getSkillsByCategory(category: Skill['category']): Skill[] {
   return skills.filter((s) => s.category === category);
 }
 
+/**
+ * Find a skill by its unique identifier.
+ * @param id - The skill ID to search for.
+ * @returns The matching Skill, or undefined if not found.
+ */
 export function getSkillById(id: string): Skill | undefined {
   return skills.find((s) => s.id === id);
 }

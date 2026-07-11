@@ -1,0 +1,21 @@
+coverage:
+  status:
+    project:
+      default:
+        target: 1%
+        threshold: 1%
+    patch:
+      default:
+        target: 5%
+        threshold: 5%
+
+ignore:
+  - "**/*.test.ts"
+  - "**/*.test.tsx"
+  - "**/__tests__/**"
+  - "**/*.config.ts"
+  - "**/*.config.js"
+  - "**/jest.config.*"
+  - "**/vitest.config.*"
+  - "**/.next/**"
+  - "**/node_modules/**"
