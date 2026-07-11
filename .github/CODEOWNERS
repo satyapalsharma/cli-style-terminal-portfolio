@@ -1,0 +1,13 @@
+# Default owners
+*       @project-author
+
+# Source code
+/src/       @project-author
+/app/       @project-author
+/pages/     @project-author
+/components/ @project-author
+/lib/       @project-author
+
+# Documentation
+/docs/      @project-author
+/*.md       @project-author
