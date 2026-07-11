@@ -1,16 +1,17 @@
-/**
- * Prisma client placeholder.
- * This file exists to satisfy imports from feature code that may
- * eventually connect to a database. Currently a no-op.
- */
+import { PrismaClient } from '@prisma/client';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-let prismaInstance: any = null;
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined;
+};
 
-export function getPrismaClient(): never {
-  throw new Error(
-    'Prisma client is not configured. Install @prisma/client and configure a database to use this feature.',
-  );
+export const prisma = globalForPrisma.prisma ?? new PrismaClient();
+
+if (process.env.NODE_ENV !== 'production') {
+  globalForPrisma.prisma = prisma;
 }
 
-export default { getPrismaClient };
+export function getPrismaClient(): PrismaClient {
+  return prisma;
+}
+
+export default prisma;
