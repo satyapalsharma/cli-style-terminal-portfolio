@@ -10,6 +10,9 @@ if (process.env.NODE_ENV !== 'production') {
   globalForPrisma.prisma = prisma;
 }
 
+/**
+ * Retrieve the singleton Prisma client instance.
+ */
 export function getPrismaClient(): PrismaClient {
   return prisma;
 }
