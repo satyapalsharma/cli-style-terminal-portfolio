@@ -59,3 +59,14 @@ Desktop.ini
 
 # Misc
 *.log
+node_modules/
+.next/
+dist/
+build/
+coverage/
+.vercel/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
