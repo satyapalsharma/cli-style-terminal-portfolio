@@ -33,21 +33,7 @@ export function TerminalShell({ config: configOverrides }: TerminalShellProps) {
       setHistory((prev) => [...prev, raw]);
       setHistoryIndex(-1);
 
-      const parsed = parseCommand(raw);
-      if (!parsed) return;
-
-      const result: CommandResult = {
-        success: true,
-        output: `Executed: ${parsed.raw}`,
-      };
-
-      if (parsed.id === 'clear') {
-        result.clearScreen = true;
-        result.output = '';
-      }
-
-      terminal.setOutput((prev) => [...prev, result]);
-      terminal.setInput('');
+      terminal.executeCommand(raw);
     },
     [terminal],
   );
