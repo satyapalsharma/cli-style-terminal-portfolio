@@ -5,8 +5,6 @@ import { CommandInput } from './command-input';
 import { OutputDisplay } from './output-display';
 import { useTerminal } from '@/hooks/use-terminal';
 import { useState, useCallback } from 'react';
-import { parseCommand } from '@/lib/parser';
-import type { CommandResult } from '@/types/terminal';
 
 interface TerminalShellProps {
   config?: Partial<TerminalConfig>;
