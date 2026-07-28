@@ -17,6 +17,9 @@ export const lsCommand: CommandDefinition = {
   description: 'List projects',
   usage: 'ls',
   handler: () => {
-    return projects.map(formatProject).join('\n');
+    return {
+      type: 'text',
+      text: projects.map(formatProject).join('\n'),
+    };
   },
 };
