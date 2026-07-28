@@ -37,10 +37,19 @@ export const skillsCommand: CommandDefinition = {
       const category = args[0];
       const filtered = skills.filter((s) => s.category === category);
       if (filtered.length === 0) {
-        return `No skills found in category: ${category}`;
+        return {
+          type: 'text',
+          text: `No skills found in category: ${category}`,
+        };
       }
-      return `Skills in ${category}:\n\n${filtered.map(formatSkill).join('\n\n')}`;
+      return {
+        type: 'text',
+        text: `Skills in ${category}:\n\n${filtered.map(formatSkill).join('\n\n')}`,
+      };
     }
-    return `Skill Tree:\n\n${formatSkillTree(skillTree)}`;
+    return {
+      type: 'text',
+      text: `Skill Tree:\n\n${formatSkillTree(skillTree)}`,
+    };
   },
 };
