@@ -6,12 +6,13 @@
 
 import { useState, useCallback } from 'react';
 import type { HistoryEntry } from '@/types/navigation';
+import type { CommandResult } from '@/types/commands';
 import { addToHistory, historyBackward, historyForward } from '@/lib/history';
 
 export interface UseCommandHistoryReturn {
   history: HistoryEntry[];
   currentIndex: number;
-  addEntry: (command: string, result: { success: boolean; output: string }) => void;
+  addEntry: (command: string, result: CommandResult) => void;
   goBack: () => HistoryEntry | null;
   goForward: () => HistoryEntry | null;
   reset: () => void;
@@ -22,7 +23,7 @@ export function useCommandHistory(maxSize: number = 100): UseCommandHistoryRetur
   const [currentIndex, setCurrentIndex] = useState(-1);
 
   const addEntry = useCallback(
-    (command: string, result: { success: boolean; output: string }) => {
+    (command: string, result: CommandResult) => {
       setHistory((prev) => {
         const updated = addToHistory(prev, { command, result });
         setCurrentIndex(updated.length - 1);
