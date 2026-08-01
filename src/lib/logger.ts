@@ -48,9 +48,14 @@ export const logger = {
 
   error(message: string, error?: unknown, meta?: unknown): void {
     if (shouldLog('error')) {
-      const errorMeta = error instanceof Error
-        ? { message: error.message, stack: error.stack, ...meta }
-        : meta;
+      const errorMeta =
+        error instanceof Error
+          ? {
+              message: error.message,
+              stack: error.stack,
+              ...(typeof meta === 'object' && meta !== null ? (meta as Record<string, unknown>) : {}),
+            }
+          : meta;
       console.error(formatMessage('error', message, errorMeta));
     }
   },
