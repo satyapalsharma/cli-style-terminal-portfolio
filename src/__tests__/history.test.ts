@@ -8,7 +8,7 @@ import type { HistoryEntry } from '@/types/navigation';
 describe('history utilities', () => {
   const makeEntry = (command: string): Omit<HistoryEntry, 'timestamp'> => ({
     command,
-    result: { success: true, output: '' },
+    result: { type: 'text', text: '' },
   });
 
   it('adds entries to history', () => {
